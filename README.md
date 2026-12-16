@@ -1,5 +1,33 @@
 # Power Quality Lab
 
+[Interactive portfolio demonstration](https://minasoliman.ca/workbench.html#bench-quality)
+
+## Engineering case study
+
+I built a Python signal-analysis pipeline for simultaneous voltage and current samples, calculating RMS, real and apparent power, power factor and frequency.
+
+### Results and evidence
+
+The synthetic normal scenario reports 120 V RMS, 5 A RMS, approximately 564 W and 60 Hz. Tests cover sag, swell and low power factor.
+
+### Method and trade-offs
+
+Interpolated zero crossings improve frequency estimates over sample-index timing. Explicit thresholds make classification reproducible and configurable. The model omits sensor drift and harmonics.
+
+### Reproduce the checks
+
+Run from the repository root with Python 3.11 or newer.
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+### Scope
+
+Synthetic waveforms only. This is not a certified instrument.
+
+## Project reference
+
 [![Tests](https://github.com/Mini34/power-quality-lab/actions/workflows/test.yml/badge.svg)](https://github.com/Mini34/power-quality-lab/actions/workflows/test.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 
